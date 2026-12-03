@@ -1,0 +1,208 @@
+@keyframes seasonal-bulb-glow {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes seasonal-sway {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes seasonal-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes seasonal-loader-fall {
+  0% {
+    transform: translate3d(0, -6px, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(5px, 30px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes seasonal-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* All seasonal styling is scoped to .seasonal-theme, which the seasonal layer
+   adds to <html> only while the theme is enabled. */
+
+.seasonal-theme .brand-chip {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(214, 232, 248, 0.08);
+}
+
+/* Frosted line along the navbar's bottom edge */
+.seasonal-theme header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(214, 232, 248, 0.26) 18%,
+    rgba(226, 240, 252, 0.36) 50%,
+    rgba(214, 232, 248, 0.26) 82%,
+    transparent
+  );
+  opacity: 0.45;
+}
+
+/* Christmas lights */
+.seasonal-lights {
+  contain: layout style;
+}
+
+.seasonal-bulb-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.seasonal-bulb-stem {
+  width: 1px;
+  height: 3px;
+  background: rgba(196, 212, 228, 0.45);
+}
+
+.seasonal-bulb {
+  width: 5px;
+  height: 7px;
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.92), var(--bulb));
+  box-shadow: 0 0 5px 1px var(--bulb);
+  filter: saturate(0.95);
+  animation: seasonal-bulb-glow 3.8s ease-in-out infinite alternate;
+}
+
+.seasonal-bulb-wrap:nth-child(3n) .seasonal-bulb {
+  width: 4px;
+  height: 6px;
+}
+
+@media (max-width: 639px) {
+  .seasonal-bulb-wrap:nth-child(even) {
+    display: none;
+  }
+}
+
+/* Hero decorations */
+.seasonal-ornament {
+  transform-origin: 50% 0;
+  animation: seasonal-sway 9s ease-in-out infinite;
+}
+
+.seasonal-hero-light {
+  animation: seasonal-twinkle 5.5s ease-in-out infinite;
+}
+
+/* Product cards */
+.seasonal-theme .seasonal-pick > a:first-of-type {
+  box-shadow: inset 0 0 0 1px rgba(206, 224, 240, 0.07);
+}
+
+.seasonal-theme .seasonal-pick:hover > a:first-of-type {
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 232, 248, 0.2),
+    0 18px 50px -40px rgba(198, 222, 244, 0.9);
+}
+
+.seasonal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 9999px;
+  border: 1px solid rgba(206, 224, 240, 0.22);
+  background: linear-gradient(180deg, rgba(226, 240, 252, 0.12), rgba(226, 240, 252, 0.04));
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: rgba(232, 242, 252, 0.86);
+  white-space: nowrap;
+}
+
+.seasonal-flake {
+  animation: seasonal-twinkle 6.5s ease-in-out infinite;
+}
+
+.seasonal-sparkle {
+  animation: seasonal-twinkle 5.5s ease-in-out infinite;
+}
+
+/* Seasonal announcement */
+.seasonal-announcement {
+  background: linear-gradient(
+    90deg,
+    rgba(96, 10, 14, 0.55),
+    rgba(14, 30, 23, 0.5) 48%,
+    rgba(24, 12, 14, 0.6)
+  );
+}
+
+.seasonal-announcement::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 130% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%);
+}
+
+/* Buttons — glow only, no text or behaviour changes */
+.seasonal-theme .seasonal-cta {
+  position: relative;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.seasonal-theme .seasonal-cta:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 70, 60, 0.32),
+    0 12px 32px -16px rgba(255, 32, 32, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Loader */
+.seasonal-loader-ring {
+  position: absolute;
+  inset: 12%;
+  border-radius: 9999px;
+  border: 1px solid rgba(206, 224, 240, 0.18);
+  border-top-color: rgba(226, 240, 252, 0.75);
+  animation: seasonal-loader-spin 1.15s linear infinite;
+}
+
+.seasonal-loader-flake {
+  animation: seasonal-loader-fall 3.4s linear infinite;
+}

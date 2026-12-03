@@ -1,0 +1,44 @@
+node_modules
+dist
+build
+.DS_Store
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Local development database + uploads
+server/.pglite
+server/.pgdata
+server/.mail-outbox
+server/uploads/*
+!server/uploads/.gitkeep
+!server/uploads/products/
+!server/uploads/products/*.jpg
+server/private-uploads/*
+!server/uploads/.gitkeep
+!server/private-uploads/.gitkeep
+
+# Prisma
+server/prisma/*.db
+server/prisma/*.db-journal
+
+# Local database backups and private reports
+.audit-backup/
+.review/
+.logs/
+server/.pglite-current-backup/
+
+
+# All environment variants
+.env*
+!.env.example
+**/.env*
+!**/.env.example
+
+
+# All local PGlite databases and backups
+server/.pglite*/
+

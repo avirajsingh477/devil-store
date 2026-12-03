@@ -1,0 +1,35 @@
+{
+  "name": "devil-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c red,white \"bun run dev:api\" \"bun run dev:web\"",
+    "dev:api": "bun run --cwd ./server dev",
+    "dev:web": "bun run --cwd ./client dev",
+    "build": "bun run --cwd ./server build && bun run --cwd ./client build",
+    "typecheck": "bun run --cwd ./server typecheck && bun run --cwd ./client typecheck",
+    "db:up": "bun run --cwd ./server db:up",
+    "db:down": "bun run --cwd ./server db:down",
+    "db:generate": "bun run --cwd ./server prisma:generate",
+    "db:migrate": "bun run --cwd ./server db:migrate",
+    "db:deploy": "bun run --cwd ./server db:deploy",
+    "db:seed": "bun run --cwd ./server db:seed",
+    "db:clear": "bun run --cwd ./server db:clear",
+    "db:reset": "bun run --cwd ./server db:reset",
+    "admin:create": "bun run --cwd ./server admin:create",
+    "setup": "bun install && bun run db:generate",
+    "start": "bun run --cwd ./server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "overrides": {
+    "@types/express": "^4.17.21",
+    "@types/express-serve-static-core": "^4.19.6"
+  }
+}

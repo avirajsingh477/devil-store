@@ -1,0 +1,48 @@
+{
+  "name": "@devil-store/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "bun scripts/prisma.ts generate",
+    "db:up": "bun scripts/dev-db.ts start",
+    "db:down": "bun scripts/dev-db.ts stop",
+    "db:migrate": "bun scripts/prisma.ts migrate dev",
+    "db:deploy": "bun scripts/prisma.ts migrate deploy",
+    "db:reset": "bun scripts/prisma.ts migrate reset --force --skip-seed",
+    "db:seed": "bun prisma/seed.ts",
+    "db:clear": "bun scripts/clear-catalog.ts",
+    "admin:create": "bun scripts/create-admin.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1",
+    "@prisma/client": "^6.19.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.16",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.5",
+    "@types/nodemailer": "^6.4.17",
+    "prisma": "^6.19.0",
+    "typescript": "^5.7.3"
+  }
+}
